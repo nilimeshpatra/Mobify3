@@ -1,0 +1,72 @@
+﻿@model Mobify.Models.Product
+
+@{
+    ViewBag.Title = "Product | " + Model.Name;
+}
+
+<div class="container py-4 py-lg-5">
+    <div class="row g-2 g-sm-3">
+        <div class="col-2 col-lg-1 d-flex flex-column gap-2 gap-sm-3">
+            @{
+                string basePath = $"~/Content/Images/products/{Model.Id}/";
+            }
+            <img src="@Url.Content($"{basePath}thumbnail_1.jpg")" class="img-thumbnail product-thumbnail border-3" alt="Thumbnail 1">
+            <img src="@Url.Content($"{basePath}thumbnail_2.jpg")" class="img-thumbnail product-thumbnail" alt="Thumbnail 2">
+            <img src="@Url.Content($"{basePath}thumbnail_3.jpg")" class="img-thumbnail product-thumbnail" alt="Thumbnail 3">
+            <img src="@Url.Content($"{basePath}thumbnail_4.jpg")" class="img-thumbnail product-thumbnail" alt="Thumbnail 4">
+        </div>
+        <div class="col-10 col-sm-5">
+            <img class="img-thumbnail" id="activeThumbnail" alt="@Model.Name">
+        </div>
+        <div class="col-12 col-sm-5">
+            <h3 class="fw-bold">@Model.Name</h3>
+            <p class="text-muted small">Product ID: @Model.Id<br />@Model.Brand | @Model.Category</p>
+            <p class="fs-3 fw-bold text-primary">&#8377;@Model.Price.ToString("N0")</p>
+            <p>
+                @{
+                    double rating = Model.Rating;
+                    int fullStars = (int)Math.Floor(rating);
+                    bool hasHalfStar = (rating - fullStars) >= 0.5;
+                    int emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+                }
+                <span class="text-warning">
+                    @for (int i = 0; i < fullStars; i++)
+                    {
+                        <i class="fa fa-star"></i>
+                    }
+                    @if (hasHalfStar)
+                    {
+                        <i class="fa fa-star-half-o"></i>
+                    }
+                    @for (int i = 0; i < emptyStars; i++)
+                    {
+                        <i class="fa fa-star-o"></i>
+                    }
+                </span>
+                <span class="ms-1 small text-muted">(@rating.ToString("F1"))</span>
+            </p>
+            <div class="d-flex align-items-center mb-3">
+                <h5 class="fw-normal me-3">Quantity:</h5>
+                <input class="form-control" id="quantity" type="number" value="1" min="1" style="max-width: 80px;">
+            </div>
+            <p class="fs-5 fw-bold">Total: <span class="text-primary" id="totalPrice"></span></p>
+            <div class="d-flex flex-column flex-lg-row gap-2 gap-lg-3">
+                <button class="btn btn-lg btn-outline-primary"
+                        data-bs-toggle="tooltip"
+                        data-product-id="@Model.Id"
+                        data-product-name="@Model.Name"
+                        data-product-brand="@Model.Brand"
+                        data-product-category="@Model.Category"
+                        data-product-price="@Model.Price"
+                        data-product-rating="@Model.Rating">
+                    Add to Cart
+                </button>
+                <button class="btn btn-lg btn-outline-primary">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/productDetails.js"></script>
+}

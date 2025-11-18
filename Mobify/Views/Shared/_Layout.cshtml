@@ -1,0 +1,173 @@
+﻿@using System.Web.Mvc
+@using Microsoft.AspNet.Identity
+
+@functions {
+    public string IsActive(string controller, string action)
+    {
+        var routeData = ViewContext.RouteData.Values;
+
+        string currentController = routeData["controller"].ToString();
+        string currentAction = routeData["action"].ToString();
+
+        if (currentController.Equals(controller, StringComparison.OrdinalIgnoreCase) &&
+            currentAction.Equals(action, StringComparison.OrdinalIgnoreCase))
+        {
+            return "active";
+        }
+
+        return "";
+    }
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobify | @ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <header class="navbar navbar-expand-lg bg-primary bg-gradient sticky-top" data-bs-theme="dark">
+        <nav class="container-fluid px-lg-4">
+            <a class="navbar-brand" href="/">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="40" viewBox="0 0 294.15 177.9">
+                    <path fill-rule="evenodd" d="M30.941 0C13.921 0 0 13.921 0 30.941v116.02c0 17.02 13.921 30.939 30.941 30.939h62.615c17.02 0 30.939-13.919 30.939-30.939v-15.66h-14v15.66c0 9.506-7.434 16.939-16.939 16.939H30.941C21.435 163.9 14 156.466 14 146.961V30.941C14 21.435 21.435 14 30.941 14h62.615c9.506 0 16.939 7.435 16.939 16.941v15.66h14v-15.66C124.495 13.921 110.576 0 93.556 0H30.941zm125.63 46.602.002 67.125h17.578c7.687 0 13.547-1.703 17.578-5.11 4.031-3.437 6.047-8.42 6.047-14.95 0-6.938-2.188-12.252-6.563-15.94-4.375-3.718-10.672-5.577-18.89-5.577h-2.11V46.603H156.57zm90.049 0c-5 0-8.516 1.094-10.547 3.281-2 2.156-3 6-3 11.531v52.312h13.547V78.382h10.641v-2.75l14.35 31.482-10.453 24.19h7.547l25.453-59.157h-7.078l-8.11 19.781-8.343-19.78H246.62V59.49c0-2.562.421-4.297 1.265-5.203.875-.937 2.532-1.406 4.969-1.406h5.672V46.6H246.62zm-33.041 1.363c-1.938 0-3.61.703-5.016 2.11-1.375 1.375-2.062 3.047-2.062 5.015 0 1.938.687 3.61 2.062 5.016 1.407 1.375 3.079 2.062 5.016 2.062 1.969 0 3.64-.687 5.016-2.062 1.406-1.375 2.109-3.047 2.109-5.016 0-2-.688-3.687-2.063-5.062-1.374-1.375-3.062-2.063-5.062-2.063zM33.059 51.06v62.672h9.094V74.356L58.7 113.731h1.687L77.31 72.528v41.203h17.484V51.06H77.59L63.574 84.856 49.465 51.06H33.06zm93.465 19.777c-6.469 0-11.641 1.922-15.516 5.766-3.875 3.843-5.813 8.953-5.813 15.328 0 6.688 2.032 12.25 6.094 16.688s9.14 6.656 15.234 6.656c6.5 0 11.656-1.89 15.47-5.672 3.843-3.812 5.765-8.937 5.765-15.375 0-6.688-2.031-12.25-6.094-16.688-4.031-4.469-9.078-6.703-15.14-6.703zm80.258 1.317v41.578h13.547V72.153h-13.547zm-80.539 4.214c2.312 0 4.031 1.422 5.156 4.266 1.156 2.844 1.735 7.094 1.735 12.75 0 5.5-.532 9.61-1.594 12.328-1.063 2.719-2.672 4.078-4.828 4.078-2.282 0-4-1.422-5.157-4.266-1.156-2.875-1.734-7.156-1.734-12.844 0-5.468.531-9.546 1.594-12.234 1.062-2.718 2.672-4.078 4.828-4.078zm43.971 1.547c4.562.063 7.844 1.266 9.844 3.61 2 2.312 3 6.14 3 11.484 0 5.312-1 9.125-3 11.437-1.969 2.28-5.25 3.453-9.844 3.515V77.913z" />
+                </svg>
+            </a>
+            <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link " + @IsActive("Home", "Index") })
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Brands
+                        </a>
+                        <ul class="dropdown-menu bg-gradient shadow">
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Apple">Apple</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Google">Google</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Samsung">Samsung</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Xiaomi">Xiaomi</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="OnePlus">OnePlus</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Vivo">Vivo</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Oppo">Oppo</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Realme">Realme</a></li>
+                            <li><a class="dropdown-item" href="#products" data-brand-name="Nokia">Nokia</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu bg-gradient shadow">
+                            <li><a class="dropdown-item" href="#products" data-category-name="Smartphone">Smartphones</a></li>
+                            <li><a class="dropdown-item" href="#products" data-category-name="Keypad Phone">Keypad Phones</a></li>
+                            <li><a class="dropdown-item" href="#products" data-category-name="Tablet">Tablets</a></li>
+                            <li><a class="dropdown-item" href="#products" data-category-name="Smartwatch">Smartwatches</a></li>
+                            <li><a class="dropdown-item" href="#products" data-category-name="Charger">Chargers</a></li>
+                            <li><a class="dropdown-item" href="#products" data-category-name="Earbud">Earbuds</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu bg-gradient shadow">
+                            <li><a class="dropdown-item" href="#">Phone Repairs</a></li>
+                            <li><a class="dropdown-item" href="#">Screen Replacement</a></li>
+                            <li><a class="dropdown-item" href="#">Device Exchange</a></li>
+                            <li><a class="dropdown-item" href="#">Data Recovery</a></li>
+                            <li><a class="dropdown-item" href="#">Customer Support</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="input-group mb-2 mx-0 mb-lg-0 mx-lg-2">
+                    <input type="text" class="form-control border-light rounded-start-pill" placeholder="Look for products...">
+                    <button class="btn btn-outline-light rounded-end-pill" type="button" id="search">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                        </svg>
+                    </button>
+                </div>
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    @if (Request.IsAuthenticated)
+                    {
+                        using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    @User.Identity.GetUserName()
+                                </a>
+                                <ul class="dropdown-menu bg-gradient shadow">
+                                    <li>
+                                        <a class="dropdown-item" href="javascript:document.getElementById('logoutForm').submit()">
+                                            <i class="fa fa-sign-out me-2"></i>Logout
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink("Login", "Login", "Account", new { area = "" }, new { @class = "nav-link " + @IsActive("Account", "Login") })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Register", "Register", "Account", new { area = "" }, new { @class = "nav-link " + @IsActive("Account", "Register") })
+                        </li>
+                    }
+                    <li class="nav-item">
+                        <button class="btn btn-link nav-link d-flex align-items-center" data-bs-toggle="offcanvas" data-bs-target=".offcanvas">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                            </svg>
+                            <span class="badge text-bg-danger rounded-circle cart-count" style="font-size: 0.65em;">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer class="border-top text-center py-3">&copy; @DateTime.Now.Year Mobify. All Rights Reserved.</footer>
+    <div class="offcanvas offcanvas-end">
+        <div class="offcanvas-header">
+            <div class="offcanvas-title">
+                <h5 class="d-inline">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="16" fill="currentColor" class="align-baseline" viewBox="0 0 16 16">
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l.84 4.479 9.144-.459L13.89 4zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                    </svg>
+                    Cart Summary
+                </h5>
+                <span class="badge text-bg-primary cart-count">0</span>
+            </div>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3"></div>
+        <div class="offcanvas-footer p-3 d-none gap-2">
+            <button class="btn btn-outline-primary w-100">Checkout</button>
+            <button class="btn btn-outline-danger w-100" onclick="setCart([]); updateCartSummary();">Clear Cart</button>
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/cart.js"></script>
+    <script>
+        $(function () {
+            updateCartSummary();
+        });
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

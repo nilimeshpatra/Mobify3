@@ -1,0 +1,202 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<div class="carousel slide shadow" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button data-bs-target=".carousel" data-bs-slide-to="0" class="active"></button>
+        <button data-bs-target=".carousel" data-bs-slide-to="1"></button>
+        <button data-bs-target=".carousel" data-bs-slide-to="2"></button>
+        <button data-bs-target=".carousel" data-bs-slide-to="3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active bg-gradient" style="background-color: #f8a919;">
+            <img src="~/Content/Images/banner_1.jpg" class="d-block object-fit-contain w-100 carousel-img-height" alt="FAB PHONES FEST">
+        </div>
+        <div class="carousel-item bg-gradient" style="background-color: #1d629d;">
+            <img src="~/Content/Images/banner_2.jpg" class="d-block object-fit-contain w-100 carousel-img-height" alt="40% Discount On Phones & Accessories">
+        </div>
+        <div class="carousel-item bg-gradient" style="background-color: #ffbc3a;">
+            <img src="~/Content/Images/banner_3.jpg" class="d-block object-fit-contain w-100 carousel-img-height" alt="Realme Fans Festival">
+        </div>
+        <div class="carousel-item bg-gradient" style="background-color: #781593;">
+            <img src="~/Content/Images/banner_4.jpg" class="d-block object-fit-contain w-100 carousel-img-height" alt="Exclusive Deal">
+        </div>
+    </div>
+    <button class="carousel-control-prev bg-secondary" data-bs-target=".carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next bg-secondary" data-bs-target=".carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<div class="container-fluid py-3 py-lg-4" id="products">
+    <div class="row g-3">
+        <div class="col-12 col-lg-3 col-xl-2" id="filters">
+            <a class="d-inline d-lg-none cs-dropdown-toggle" href="#" onclick="javascript:void(0);" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+                <h5 class="d-inline">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="25" class="align-bottom" viewBox="0 0 16 16">
+                        <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
+                    </svg>
+                    Filters
+                </h5>
+            </a>
+            <h5 class="d-none d-lg-inline">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" height="25" class="align-bottom" viewBox="0 0 16 16">
+                    <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
+                </svg>
+                Filters
+            </h5>
+            <span class="badge text-bg-primary" id="totalFilterCount">0</span>
+            <a class="small d-none" href="#" id="filterClear">Clear</a>
+            <div class="collapse d-lg-block mt-3" id="filterCollapse">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title d-inline">Brand</h6>
+                        <span class="badge text-bg-primary" id="brandFilterCount">0</span>
+                        <div class="small my-2">
+                            <a href="#" id="brandSelectAll">Select All</a> | <a href="#" id="brandDeselectAll">Deselect All</a>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Apple" id="brand1">
+                            <label class="form-check-label" for="brand1">Apple</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Google" id="brand2">
+                            <label class="form-check-label" for="brand2">Google</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Samsung" id="brand3">
+                            <label class="form-check-label" for="brand3">Samsung</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Xiaomi" id="brand4">
+                            <label class="form-check-label" for="brand4">Xiaomi</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="OnePlus" id="brand5">
+                            <label class="form-check-label" for="brand5">OnePlus</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Vivo" id="brand6">
+                            <label class="form-check-label" for="brand6">Vivo</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Oppo" id="brand7">
+                            <label class="form-check-label" for="brand7">Oppo</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Realme" id="brand8">
+                            <label class="form-check-label" for="brand8">Realme</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Nokia" id="brand9">
+                            <label class="form-check-label" for="brand9">Nokia</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div>
+                            <h6 class="card-title d-inline">Category</h6>
+                            <a class="small d-none" href="#" id="categoryReset">Reset</a>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Smartphone" id="category1">
+                            <label class="form-check-label" for="category1">Smartphone</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Keypad Phone" id="category2">
+                            <label class="form-check-label" for="category2">Keypad Phone</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Tablet" id="category3">
+                            <label class="form-check-label" for="category3">Tablet</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Smartwatch" id="category4">
+                            <label class="form-check-label" for="category4">Smartwatch</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Charger" id="category5">
+                            <label class="form-check-label" for="category5">Charger</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" value="Earbud" id="category6">
+                            <label class="form-check-label" for="category6">Earbud</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div>
+                            <h6 class="card-title d-inline">Price</h6>
+                            <a class="small d-none" href="#" id="priceReset">Reset</a>
+                        </div>
+                        <div class="mb-2" id="priceRangeText"></div>
+                        <div id="priceRange"></div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div>
+                            <h6 class="card-title d-inline">Rating</h6>
+                            <a class="small d-none" href="#" id="ratingReset">Reset</a>
+                        </div>
+                        <div class="rating-group text-warning d-inline-block">
+                            <input type="radio" class="d-none" name="rating" id="rating5" value="5" />
+                            <label class="rating-icon d-inline-block" for="rating5"></label>
+                            <input type="radio" class="d-none" name="rating" id="rating4" value="4" />
+                            <label class="rating-icon d-inline-block" for="rating4"></label>
+                            <input type="radio" class="d-none" name="rating" id="rating3" value="3" />
+                            <label class="rating-icon d-inline-block" for="rating3"></label>
+                            <input type="radio" class="d-none" name="rating" id="rating2" value="2" />
+                            <label class="rating-icon d-inline-block" for="rating2"></label>
+                            <input type="radio" class="d-none" name="rating" id="rating1" value="1" />
+                            <label class="rating-icon d-inline-block" for="rating1"></label>
+                            <input type="radio" class="d-none" name="rating" value="0" checked />
+                        </div>
+                        <span class="ms-1" id="ratingText">&ge; 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col" id="productList">
+            @Html.Partial("_ProductList", (IEnumerable<Mobify.Models.Product>)Model)
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/productFilter.js"></script>
+    <script>
+        $(function () {
+            $('[data-bs-toggle="tooltip"]').each(function () {
+                const tooltip = new bootstrap.Tooltip(this, {
+                    title: 'Added to Cart!',
+                    trigger: 'click'
+                });
+
+                $(this).on('click', function () {
+                    setTimeout(() => {
+                        tooltip.hide();
+                    }, 500);
+                });
+            });
+
+            $('[data-product-id]').on('click', function () {
+                const product = $(this);
+                const id = product.data('product-id');
+                const name = product.data('product-name');
+                const brand = product.data('product-brand');
+                const category = product.data('product-category');
+                const price = parseFloat(product.data('product-price'));
+                const rating = parseFloat(product.data('product-rating'));
+                addToCart(id, name, brand, category, price, rating);
+            });
+        });
+    </script>
+}
